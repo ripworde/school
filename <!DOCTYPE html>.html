@@ -1,54 +1,549 @@
 <!DOCTYPE html>
 <html lang="ru">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Регистрация</title>
-    </head>
-    <body>
-        <div class="card">
-            <h1>Sign up</h1>
-            <p class="subtitle">Заполнить чето то там для продолжения</p>
-            <form id="registerForm" novalidate>
-                <div class="field">
-                    <label for="name">Имя</label>
-                    <input type="text" id="name" name="name" placeholder="Ворде" autocomplete="given-name">
-                    <span class="error" id="nameError"></span>
-                </div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Регистрация</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-                <div class="field">
-                    <label for="gmail">электронная почта</label>
-                    <input type="gmail" id="gmail" name="gmail" placeholder="aboba@gmail.com" autocomplete="gmail">
-                    <span class="error" id="gmailError"></span>
-                </div>
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 20px;
+    }
 
-                <div class="field">
-                    <label for="password">пароль</label>
-                    <input type="password" id="password" name="password" placeholder="минимум 6 символов" autocomplete="new-password">
-                    <span class="error" id="passwordError"></span>
-                </div>
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 36px 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      animation: appear 0.4s ease;
+    }
 
-                <div class="field">
-                    <label for="confirm">Повторите пароль</label>
-                    <input type="password" id="confirm" name="confirm" placeholder="Повторите пароль" autocomplete="new-password">
-                    <span class="error" id="confirmError"></span>
-                </div>
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
 
-                <div class="checkbox-row">
-                    <input type="checkbox" id="agree" name="agree">
-                    <label for="agree">
-                        Я принимаю
-                        <button type="button" class="term-link" id="openTerms">условия пользовательского соглашения</button>
-                    </label>
-                </div>
-                <span class="error" id="agreeError"></span>
-                <button type="submit" id="sumbitBtn">зарегистрироваться</button>
+    h1 {
+      font-size: 26px;
+      text-align: center;
+      color: #2d2d44;
+      margin-bottom: 6px;
+    }
 
-            </form>
-            <div class="success" id="successBox">Регистрация успешна</div>
-        </div>
-        <div class="modal-overlay" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
-            
-        </div>
-    </body>
+    .subtitle {
+      text-align: center;
+      color: #8a8aa3;
+      font-size: 14px;
+      margin-bottom: 26px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #444;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 15px;
+      border: 2px solid #e3e3ee;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+    }
+
+    input.invalid {
+      border-color: #e74c3c;
+      box-shadow: 0 0 0 4px rgba(231, 76, 60, 0.12);
+    }
+
+    .error {
+      display: block;
+      min-height: 16px;
+      margin-top: 4px;
+      font-size: 12px;
+      color: #e74c3c;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 4px 0 4px;
+      font-size: 13px;
+      color: #555;
+    }
+
+    .checkbox-row input {
+      margin-top: 3px;
+      accent-color: #667eea;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .checkbox-row label {
+      font-weight: 400;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    /* Ссылка на соглашение */
+    .terms-link {
+      color: #667eea;
+      text-decoration: underline;
+      cursor: pointer;
+      font-weight: 600;
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: inherit;
+      font-family: inherit;
+    }
+
+    .terms-link:hover {
+      color: #764ba2;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      padding: 13px;
+      margin-top: 16px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+    }
+
+    button[type="submit"]:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(102, 126, 234, 0.35);
+    }
+
+    button[type="submit"]:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .success {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #e8f8ef;
+      color: #1e8449;
+      font-size: 14px;
+      text-align: center;
+      display: none;
+    }
+
+    .success.show {
+      display: block;
+    }
+
+    /* ===== Модальное окно соглашения ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 20, 40, 0.6);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+      transform: translateY(15px) scale(0.98);
+      transition: transform 0.25s ease;
+      overflow: hidden;
+    }
+
+    .modal-overlay.open .modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 22px;
+      border-bottom: 1px solid #ececf4;
+      flex-shrink: 0;
+    }
+
+    .modal-header h2 {
+      font-size: 17px;
+      color: #2d2d44;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 24px;
+      line-height: 1;
+      color: #999;
+      cursor: pointer;
+      padding: 0 4px;
+      border-radius: 6px;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .modal-close:hover {
+      color: #e74c3c;
+      background: #f5f5fa;
+    }
+
+    .modal-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #444;
+      flex: 1;
+    }
+
+    .modal-body h3 {
+      font-size: 14px;
+      color: #2d2d44;
+      margin: 16px 0 6px;
+    }
+
+    .modal-body h3:first-child {
+      margin-top: 0;
+    }
+
+    .modal-body p {
+      margin-bottom: 8px;
+    }
+
+    .modal-footer {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      padding: 14px 22px;
+      border-top: 1px solid #ececf4;
+      flex-shrink: 0;
+      background: #fafaff;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 9px;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background: #ececf4;
+      color: #555;
+    }
+
+    .btn-secondary:hover {
+      background: #e0e0eb;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 8px 18px rgba(102, 126, 234, 0.35);
+    }
+
+    /* Блокировка прокрутки страницы при открытой модалке */
+    body.modal-open {
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Создать аккаунт</h1>
+    <p class="subtitle">Заполните форму, чтобы продолжить</p>
+
+    <form id="registerForm" novalidate>
+      <div class="field">
+        <label for="name">Имя</label>
+        <input type="text" id="name" name="name" placeholder="Иван" autocomplete="given-name">
+        <span class="error" id="nameError"></span>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="mail@example.com" autocomplete="email">
+        <span class="error" id="emailError"></span>
+      </div>
+
+      <div class="field">
+        <label for="password">Пароль</label>
+        <input type="password" id="password" name="password" placeholder="Минимум 6 символов" autocomplete="new-password">
+        <span class="error" id="passwordError"></span>
+      </div>
+
+      <div class="field">
+        <label for="confirm">Повторите пароль</label>
+        <input type="password" id="confirm" name="confirm" placeholder="Повторите пароль" autocomplete="new-password">
+        <span class="error" id="confirmError"></span>
+      </div>
+
+      <div class="checkbox-row">
+        <input type="checkbox" id="agree" name="agree">
+        <label for="agree">
+          Я принимаю
+          <button type="button" class="terms-link" id="openTerms">условия пользовательского соглашения</button>
+          и даю согласие на обработку персональных данных
+        </label>
+      </div>
+      <span class="error" id="agreeError"></span>
+
+      <button type="submit" id="submitBtn">Зарегистрироваться</button>
+    </form>
+
+    <div class="success" id="successBox">Регистрация успешна! Переходим…</div>
+  </div>
+
+  <!-- ===== Модальное окно: Пользовательское соглашение ===== -->
+  <div class="modal-overlay" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="termsTitle">Пользовательское соглашение</h2>
+        <button type="button" class="modal-close" id="closeTermsIcon" aria-label="Закрыть">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <p><em>Редакция от 01.01.2026 г.</em></p>
+
+        <h3>1. སྤྱིར་བཏང་གི་དགོངས་དོན།</h3>
+        <p>ལག་ལེན་པའི་ཆིངས་ཡིག་འདི་གིས་ ཡོངས་འབྲེལ་འཆར་སྒོ་བདག་སྐྱོང་དང་ ཡོངས་འབྲེལ་འཆར་སྒོ་དང་ དེ་གི་ཞབས་ཏོག་ཚུ་ལག་ལེན་འཐབ་མི་ མི་ངོམ་གང་རུང་ཅིག་གི་བར་ན་ མཐུན་ལམ་ཚུ་ འཛིན་སྐྱོང་འཐབ་ཨིན།.</p>
+        <p>ཡོངས་འབྲེལ་འཆར་སྒོ་ནང་ ཐོ་བཀོད་འབད་མི་འདི་གིས་ ལག་ལེན་པ་གིས་ གན་ཡིག་གི་དོན་ཚན་ཚུ་ ཆ་ཚང་སྦེ་ལྷག་སྟེ་ བཀག་ཆ་དང་ ཁྱད་པར་མེད་པར་ ངོས་ལེན་འབདཝ་ཨིནམ་སྦེ་ ངེས་གཏན་བཟོཝ་ཨིན།.</p>
+
+        <h3>2. ཐོ་འགོད་དང་རྩིས་ཁྲ།</h3>
+        <p>2.1. ས་ཁོངས་ཀྱི་ལས་འགན་རེ་རེ་བཞིན་འཛུལ་སྤྱོད་འབད་ནི་ལུ་ ལག་ལེན་པ་གིས་ བློ་གཏད་ཅན་གྱི་གནས་སྡུད་བྱིན་ཐོག་ལས་ ཐོ་བཀོད་འབད་དགོ།.</p>
+        <p>2.2. ལག་ལེན་པ་གིས་ ཁོ་རའི་རྩིས་ཐོའི་གནས་སྡུད་འདི་ མི་གཞན་ལུ་སྤྲོད་མི་ཆོག་པའི་ཁས་ལེན་འབདཝ་མ་ཚད་ ཆོག་ཡིག་གི་གསང་བ་འདི་ རང་དབང་ཅན་སྦེ་ ངེས་གཏན་བཟོཝ་ཨིན།.</p>
+        <p>2.3. ལག་ལེན་པའི་རྩིས་ཐོ་ལག་ལེན་འཐབ་སྟེ་ བྱ་བ་ཚུ་ཆ་མཉམ་ ལག་ལེན་པ་ཁོ་ར་གིས་ འབད་ཡོདཔ་སྦེ་ བརྩི་འཇོག་འབདཝ་ཨིན།.</p>
+
+        <h3>3. མི་སྒེར་གྱི་གནས་སྡུད།</h3>
+        <p>3.1. ཐོ་བཀོད་འབད་བའི་སྐབས་ ཁོང་རའི་གནས་སྡུད་ཚུ་བྱིན་མི་འདི་གིས་ ལག་ལེན་པ་གིས་ ས་ཁོངས་ཀྱི་ཞབས་ཏོག་ཚུ་ འཛུལ་སྤྱོད་འབད་ནིའི་དོན་ལུ་ བདག་སྐྱོང་གིས་ ཁོང་རའི་གནས་སྡུད་ཚུ་ ལས་སྦྱོར་འབད་ནི་ལུ་ ངོས་ལེན་འབདཝ་ཨིན།.</p>
+        <p>3.2. མི་ངོ་གནས་སྡུད་ཚུ་ བཟོ་སྦྱོར་འབད་ནི་འདི་ཡང་ མི་ངོ་གནས་སྡུད་ཀྱི་སྐོར་ལས་ ད་རེས་ཡོད་པའི་ཁྲིམས་ལུགས་དང་འཁྲིལ་ཏེ་ འགོ་འདྲེན་འཐབ་ཨིན།.</p>
+        <p>3.3. ལག་ལེན་པ་ལུ་ བདག་སྐྱོང་ལུ་ འབྲེལ་ཡོད་ཞུ་བ་གཏང་ཐོག་ལས་ མི་སྒེར་གྱི་གནས་སྡུད་ཚུ་ ལས་སྦྱོར་འབད་ནི་ལུ་ གནང་བ་ཆ་མེད་གཏང་ནི་གི་དབང་ཆ་ཡོདཔ་ཨིན།.</p>
+
+        <h3>4. སྤྱོད་མིའི་ཐོབ་དབང་དང་འགན་འཁྲི།</h3>
+        <p>4.1. ལག་ལེན་པ་གིས་ ཡོངས་འབྲེལ་གྱི་ལཱ་འགན་ལུ་ བར་ཆད་མ་རྐྱབ་ནི་དང་ གནང་བ་མེད་པར་ གནས་སྡུད་ཚུ་ འཛུལ་སྤྱོད་འབད་ནི་གི་ དཔའ་བཅམ་མི་འབད་ནི་ དེ་ལས་ ཁྲིམས་འགལ་གྱི་ ཅ་ཆས་ཚུ་ བཀོད་བཞག་ནི་མེདཔ་སྦེ་ ཁས་བླངས་འབདཝ་ཨིན།.</p>
+        <p>4.2. ལག་ལེན་པ་ལུ་ མི་ངོ་རྐྱང་གི་ཞབས་ཏོག་ཚུ་གིས་ མ་བྱིན་པ་ཅིན་ སྒེར་གྱི་ཚོང་འབྲེལ་མེན་པའི་དོན་ལུ་ ས་ཁོངས་འདི་གི་ལཱ་འགན་ཚུ་ ལག་ལེན་འཐབ་ནི་གི་དབང་ཆ་ཡོདཔ་ཨིན།.</p>
+
+        <h3>5. འགན་ཁུར</h3>
+        <p>5.1. བདག་སྐྱོང་གིས་ དབང་ཚད་ལས་བརྒལ་བའི་ རྒྱུ་མཚན་ལུ་བརྟེན་ ས་ཁོངས་འདི་ ལག་ལེན་འཐབ་ནི་ལུ་ བར་ཆད་བྱུང་མི་ཚུ་ལུ་ འགན་འཁྲི་མེདཔ་ཨིན།.</p>
+        <p>5.2. ཐོ་བཀོད་འབད་བའི་སྐབས་ བྱིན་ཡོད་པའི་གནས་སྡུད་ཚུ་ གཏན་གཏན་བཟོ་ནི་ལུ་ ལག་ལེན་པ་གིས་ འགན་ཁུར་འབགཔ་ཨིན།.</p>
+
+        <h3>6. གནས་སྟངས་ཀྱི་འགྱུར་བ།</h3>
+        <p>བདག་སྐྱོང་གིས་ གན་ཡིག་འདི་ བསྒྱུར་བཅོས་འབད་ནི་གི་དབང་ཚད་ཡོདཔ་ཨིན། ཐོན་རིམ་གསརཔ་འདི་ ཐོན་རིམ་འདི་ནང་ གཞན་ཅིག་གསལ་བཀོད་འབད་དེ་མེད་པ་ཅིན་ ཡོངས་འབྲེལ་འཆར་སྒོ་ནང་ལུ་ དཔར་བསྐྲུན་འབད་བའི་སྐབས་ ནུས་པ་འཐོན་འོང་།.</p>
+
+        <h3>7. མཐའ་མའི་དགོངས་དོན།</h3>
+        <p>གན་ཡིག་གི་དོན་ཚན་གང་རུང་ཅིག་ ཆ་མེད་སྦེ་བརྩི་བ་ཅིན་ འདི་གིས་ ལྷག་ལུས་དོན་ཚན་ཚུ་ ཆ་མེད་མི་བཏང་། དྲི་བ་གང་རུང་ཅིག་གི་དོན་ལུ་ ལག་ལེན་པ་གིས་ ཡོངས་འབྲེལ་གྱི་རྒྱབ་སྐྱོར་སྡེ་ཚན་ལུ་འབྲེལ་བ་འཐབ་ཚུགས།.</p>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="closeTerms">སྒོ་བསྡམ</button>
+        <button type="button" class="btn btn-primary" id="acceptTerms">ངོས་ལེན་འབད་ནི</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form         = document.getElementById('registerForm');
+    const nameInput    = document.getElementById('name');
+    const emailInput   = document.getElementById('email');
+    const passInput    = document.getElementById('password');
+    const confirmInput = document.getElementById('confirm');
+    const agreeInput   = document.getElementById('agree');
+    const submitBtn    = document.getElementById('submitBtn');
+    const successBox   = document.getElementById('successBox');
+
+    /* ================== Валидация ================== */
+    function setError(input, errorId, message) {
+      document.getElementById(errorId).textContent = message || '';
+      input.classList.toggle('invalid', Boolean(message));
+      return !message;
+    }
+
+    function isValidEmail(value) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+    }
+
+    function validateForm() {
+      let ok = true;
+
+      const nameValue = nameInput.value.trim();
+      ok = setError(nameInput, 'nameError',
+        nameValue.length < 2 ? 'Введите имя (минимум 2 символа)' : '') && ok;
+
+      const emailValue = emailInput.value.trim();
+      let emailMsg = '';
+      if (!emailValue) emailMsg = 'Введите email';
+      else if (!isValidEmail(emailValue)) emailMsg = 'Некорректный email';
+      ok = setError(emailInput, 'emailError', emailMsg) && ok;
+
+      const passValue = passInput.value;
+      ok = setError(passInput, 'passwordError',
+        passValue.length < 6 ? 'Пароль должен быть не менее 6 символов' : '') && ok;
+
+      const confirmMsg = (confirmInput.value !== passValue || !confirmInput.value)
+        ? 'Пароли не совпадают' : '';
+      ok = setError(confirmInput, 'confirmError', confirmMsg) && ok;
+
+      const agreeMsg = !agreeInput.checked ? 'Необходимо принять условия пользовательского соглашения' : '';
+      document.getElementById('agreeError').textContent = agreeMsg;
+      if (agreeMsg) ok = false;
+
+      return ok;
+    }
+
+    /* Очистка ошибок при вводе */
+    [nameInput, emailInput, passInput, confirmInput].forEach(input => {
+      input.addEventListener('input', () => {
+        input.classList.remove('invalid');
+        const errorSpan = document.getElementById(input.id + 'Error');
+        if (errorSpan) errorSpan.textContent = '';
+      });
+    });
+    agreeInput.addEventListener('change', () => {
+      document.getElementById('agreeError').textContent = '';
+    });
+
+    /* ================== Модальное окно соглашения ================== */
+    const termsModal      = document.getElementById('termsModal');
+    const openTermsBtn    = document.getElementById('openTerms');
+    const closeTermsBtn   = document.getElementById('closeTerms');
+    const closeTermsIcon  = document.getElementById('closeTermsIcon');
+    const acceptTermsBtn  = document.getElementById('acceptTerms');
+
+    let lastFocusedElement = null; // для возврата фокуса
+
+    function openModal() {
+      lastFocusedElement = document.activeElement;
+      termsModal.classList.add('open');
+      document.body.classList.add('modal-open');
+      // Фокус на кнопку «Закрыть» для доступности
+      setTimeout(() => closeTermsBtn.focus(), 50);
+    }
+
+    function closeModal() {
+      termsModal.classList.remove('open');
+      document.body.classList.remove('modal-open');
+      if (lastFocusedElement) lastFocusedElement.focus();
+    }
+
+    // Открыть соглашение по ссылке
+    openTermsBtn.addEventListener('click', openModal);
+
+    // Закрыть без принятия
+    closeTermsBtn.addEventListener('click', closeModal);
+    closeTermsIcon.addEventListener('click', closeModal);
+
+    // Принять — ставим галочку автоматически и закрываем
+    acceptTermsBtn.addEventListener('click', () => {
+      agreeInput.checked = true;
+      document.getElementById('agreeError').textContent = '';
+      closeModal();
+    });
+
+    // Клик по затемнённому фону — закрыть
+    termsModal.addEventListener('click', (e) => {
+      if (e.target === termsModal) closeModal();
+    });
+
+    // Закрытие по Esc
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && termsModal.classList.contains('open')) {
+        closeModal();
+      }
+    });
+
+    /* ================== Отправка формы ================== */
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      if (!validateForm()) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Отправка…';
+
+      // Здесь в реальном проекте — запрос к серверу (fetch)
+      const user = {
+        name: nameInput.value.trim(),
+        email: emailInput.value.trim(),
+        agreedAt: new Date().toISOString() // фиксируем факт согласия
+      };
+      localStorage.setItem('user', JSON.stringify(user));
+
+      successBox.classList.add('show');
+
+      setTimeout(() => {
+        window.location.href = 'welcome.html';
+      }, 800);
+    });
+  </script>
+
+</body>
 </html>
